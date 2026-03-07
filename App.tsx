@@ -3,21 +3,21 @@ import { StyleSheet, Text, View } from 'react-native';
 import { firestore } from './firebase/config';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ItemAdder from './components/ItemAdder';
-import { item } from './types/types';
+import { dimensions, item } from './types/types';
 import { handleAdd, handleDelete, handleFetch, handleToggle } from './firebase/firestoreHandlers';
 import List from './components/List';
 import { listProps } from './types/props';
 import { useEffect, useState } from 'react';
 
 export default function App() {
-  const [width, setWidth] = useState<number>(0)
+  const [dimensions, setDimensions] = useState<dimensions>({width: 0, height: 0})
   const [list, setList] = useState<item[]>([])
 
   const listProps: listProps = {
     list,
     toggleDone: handleToggle,
     deleteItem: handleDelete,
-    parentWidth: width
+    parentDimensions: dimensions
   }
 
   useEffect(() => {
@@ -27,10 +27,14 @@ export default function App() {
   return (
     <SafeAreaView
       style={styles.container}
-      onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
     >
       <ItemAdder props={{ add: handleAdd }} />
-      <List props={listProps} />
+      <View
+        style={styles.list}
+        onLayout={(event) => setDimensions({ width: event.nativeEvent.layout.width, height: event.nativeEvent.layout.height })}
+      >
+        <List props={listProps} />
+      </View>
       <StatusBar style="auto" />
     </SafeAreaView>
   );
@@ -42,5 +46,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     alignItems: 'center',
     justifyContent: 'flex-start',
+  },
+  list: {
+    flex: 1,
+    width: '100%',
   },
 });

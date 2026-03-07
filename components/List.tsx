@@ -13,7 +13,7 @@ export default function List({props}: {props: listProps}) {
         >
           <Pressable onPress={() => props.toggleDone(item.id as string)}>
             <View style={[styles.textBlock,
-              {width: props.parentWidth - 60},
+              {width: props.parentDimensions.width - 60},
               (item.check) ? styles.doneBlock : {backgroundColor: '#bbb'}
             ]}>
               <Text style={[styles.text, (item.check) ? styles.doneText : {color: '#000'}]}>

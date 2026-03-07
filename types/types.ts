@@ -13,3 +13,8 @@ export type item = {
   index?: number
   id?: string
 }
+
+export type dimensions = {
+  width: number,
+  height: number,
+}

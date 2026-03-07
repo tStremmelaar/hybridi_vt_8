@@ -22,12 +22,12 @@ export default function ItemAdder({props}: {props: itemAdderProps}) {
         maxLength={300}
         multiline={true}
         onChangeText={setText}
-        onSubmitEditing={() => amountInputRef.current?.focus()}
+        onSubmitEditing={() => submit()}
         placeholder="Product"
         returnKeyType="next"
         value={text}
         style={styles.textInput}
-        submitBehavior="blurAndSubmit"
+        submitBehavior="submit"
       />
       <Pressable onPress={() => {
         submit()

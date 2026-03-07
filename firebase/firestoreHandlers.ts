@@ -16,7 +16,7 @@ export async function handleAdd(newItem: item): Promise<void> {
 }
 
 export function handleFetch(setList: (newList: item[]) => void): void {
-  const q = query(collectionRef, orderBy('index', 'asc'))
+  const q = query(collectionRef, orderBy('index', 'desc'))
   onSnapshot(q, (querySnapshot) => {
     const newList: item[] = querySnapshot.docs.map( d => {
       return {...(d.data() as item), id: d.id}
