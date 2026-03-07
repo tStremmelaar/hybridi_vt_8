@@ -6,7 +6,7 @@ export type itemAdderProps = {
 
 export type listProps = {
   list: item[]
-  toggleDone: (index: number) => void
-  deleteItem: (index: number) => void
+  toggleDone: (id: string) => void
+  deleteItem: (id: string) => void
   parentWidth: number
 }

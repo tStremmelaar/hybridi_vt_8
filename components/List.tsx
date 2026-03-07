@@ -9,9 +9,9 @@ export default function List({props}: {props: listProps}) {
       renderItem={({item}) =>
         <View
           style={styles.item}
-          key={'item' + item.index}
+          key={'item' + item.id}
         >
-          <Pressable onPress={() => props.toggleDone(item.index as number)}>
+          <Pressable onPress={() => props.toggleDone(item.id as string)}>
             <View style={[styles.textBlock, {width: props.parentWidth - 60}]}>
               <Text style={[styles.text, (item.check) ? styles.done : null]}>
                 {item.productName}
@@ -19,7 +19,7 @@ export default function List({props}: {props: listProps}) {
             </View>
           </Pressable>
           <View style={styles.buttonBlock}>
-          <Pressable onPress={() => props.deleteItem(item.index as number)}>
+          <Pressable onPress={() => props.deleteItem(item.id as string)}>
             <Icon name="delete" color="#f00" style={styles.button}/>
           </Pressable>
           </View>

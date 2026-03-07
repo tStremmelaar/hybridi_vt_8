@@ -1,4 +1,4 @@
-import { addDoc, collection, doc, getDocs, limit, onSnapshot, orderBy, query } from "firebase/firestore"
+import { addDoc, collection, doc, getDoc, getDocs, limit, onSnapshot, orderBy, query, updateDoc } from "firebase/firestore"
 import { firestore, SHOPPING_LIST } from "./config"
 import { item } from "../types/types"
 
@@ -19,10 +19,18 @@ export function handleFetch(setList: (newList: item[]) => void): void {
   const q = query(collectionRef, orderBy('index', 'asc'))
   onSnapshot(q, (querySnapshot) => {
     const newList: item[] = querySnapshot.docs.map( d => {
-      return d.data() as item
+      return {...(d.data() as item), id: d.id}
     })
     setList(newList)
   }, (error) => {
     console.error('onSnapshot error', error)
+  })
+}
+
+export async function handleToggle(id: string) {
+  const docRef = doc(firestore, SHOPPING_LIST, id)
+  const docSnapshot = await getDoc(docRef)
+  await updateDoc(docRef, {
+    check: !(docSnapshot.data()?.check)
   })
 }
