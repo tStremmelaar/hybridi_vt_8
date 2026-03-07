@@ -12,8 +12,11 @@ export default function List({props}: {props: listProps}) {
           key={'item' + item.id}
         >
           <Pressable onPress={() => props.toggleDone(item.id as string)}>
-            <View style={[styles.textBlock, {width: props.parentWidth - 60}]}>
-              <Text style={[styles.text, (item.check) ? styles.done : null]}>
+            <View style={[styles.textBlock,
+              {width: props.parentWidth - 60},
+              (item.check) ? styles.doneBlock : {backgroundColor: '#bbb'}
+            ]}>
+              <Text style={[styles.text, (item.check) ? styles.doneText : {color: '#000'}]}>
                 {item.productName}
               </Text>
             </View>
@@ -37,15 +40,18 @@ const styles = StyleSheet.create({
   textBlock: {
     flexGrow: 1,
     minHeight: 30,
-    backgroundColor: '#949494',
+  },
+  doneBlock: {
+    backgroundColor: '#0a0'
   },
   text: {
     marginLeft: 5,
     padding: 5,
     fontSize: 18,
   },
-  done: {
-    textDecorationLine: 'line-through'
+  doneText: {
+    textDecorationLine: 'line-through',
+    color: '#fff',
   },
   buttonBlock: {
     padding: 10,
