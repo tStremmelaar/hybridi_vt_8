@@ -10,13 +10,8 @@ export default function ItemAdder({props}: {props: itemAdderProps}) {
 
   function submit() {
     if (text && text.trim()) {
-      if (amount.trim()) {
-        props.add({productName: text, amount, check: false})
-      } else {
-        props.add({productName: text, check: false})
-      }
+      props.add({productName: text, check: false})
       setText('')
-      setAmount('')
     }
   }
 
@@ -32,18 +27,6 @@ export default function ItemAdder({props}: {props: itemAdderProps}) {
         returnKeyType="next"
         value={text}
         style={styles.textInput}
-        submitBehavior="blurAndSubmit"
-      />
-      <TextInput
-        ref={amountInputRef}
-        maxLength={100}
-        multiline={true}
-        onChangeText={setAmount}
-        onSubmitEditing={submit}
-        placeholder="Amount"
-        returnKeyType="done"
-        value={amount}
-        style={styles.amountInput}
         submitBehavior="blurAndSubmit"
       />
       <Pressable onPress={() => {

@@ -12,5 +12,4 @@ export type item = {
   check: boolean
   index?: number
   id?: string
-  amount?: string
 }
