@@ -4,7 +4,7 @@ import { firestore } from './firebase/config';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ItemAdder from './components/ItemAdder';
 import { item } from './types/types';
-import { handleAdd } from './firebase/firestoreHandlers';
+import { handleAdd, handleFetch } from './firebase/firestoreHandlers';
 import List from './components/List';
 import { listProps } from './types/props';
 import { useEffect, useState } from 'react';
@@ -21,7 +21,7 @@ export default function App() {
   }
 
   useEffect(() => {
-
+    handleFetch(setList)
   }, [])
 
   return (
