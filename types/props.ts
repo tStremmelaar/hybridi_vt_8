@@ -1,3 +1,3 @@
 export type itemAdderProps = {
-  add: (itemText: string) => void
+  add: (productName: string, amount: string) => void
 }
