@@ -4,7 +4,7 @@ import { firestore } from './firebase/config';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ItemAdder from './components/ItemAdder';
 import { item } from './types/types';
-import { handleAdd, handleFetch, handleToggle } from './firebase/firestoreHandlers';
+import { handleAdd, handleDelete, handleFetch, handleToggle } from './firebase/firestoreHandlers';
 import List from './components/List';
 import { listProps } from './types/props';
 import { useEffect, useState } from 'react';
@@ -16,7 +16,7 @@ export default function App() {
   const listProps: listProps = {
     list,
     toggleDone: handleToggle,
-    deleteItem: () => {},
+    deleteItem: handleDelete,
     parentWidth: width
   }
 

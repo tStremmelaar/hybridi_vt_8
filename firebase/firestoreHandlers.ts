@@ -1,4 +1,4 @@
-import { addDoc, collection, doc, getDoc, getDocs, limit, onSnapshot, orderBy, query, updateDoc } from "firebase/firestore"
+import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, limit, onSnapshot, orderBy, query, updateDoc } from "firebase/firestore"
 import { firestore, SHOPPING_LIST } from "./config"
 import { item } from "../types/types"
 
@@ -28,9 +28,13 @@ export function handleFetch(setList: (newList: item[]) => void): void {
 }
 
 export async function handleToggle(id: string) {
-  const docRef = doc(firestore, SHOPPING_LIST, id)
+  const docRef = doc(collectionRef, id)
   const docSnapshot = await getDoc(docRef)
   await updateDoc(docRef, {
     check: !(docSnapshot.data()?.check)
   })
+}
+
+export async function handleDelete(id: string) {
+  await deleteDoc(doc(collectionRef, id))
 }
