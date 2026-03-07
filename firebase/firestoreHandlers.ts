@@ -1,12 +1,19 @@
-import { addDoc, collection } from "firebase/firestore"
+import { addDoc, collection, getDocs, limit, orderBy, query } from "firebase/firestore"
 import { firestore, SHOPPING_LIST } from "./config"
 import { item } from "../types/types"
 
+const collectionRef = collection(firestore, SHOPPING_LIST)
+
 export async function handleAdd(newItem: item): Promise<void> {
   try {
-    const collectionRef = collection(firestore, SHOPPING_LIST)
-    await addDoc(collectionRef, newItem)
+    const q  = query(collectionRef, orderBy('index', 'desc'), limit(1))
+    const querySnapshot = await getDocs(q)
+    const index: number = (querySnapshot.size !== 0) ? querySnapshot.docs[0].data().index + 1 : 0
+    await addDoc(collectionRef, { ...newItem, index })
   } catch (error) {
     console.error('Failed to save message')
   }
+}
+
+export async function handleFetch(setList: (newList: item[]) => void): Promise<void> {
 }

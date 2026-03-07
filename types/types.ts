@@ -10,5 +10,6 @@ export type firebaseConfig = {
 export type item = {
   productName: string
   check: boolean
+  index?: number
   amount?: string
 }
