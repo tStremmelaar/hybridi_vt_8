@@ -60,6 +60,7 @@ export default function ItemAdder({props}: {props: itemAdderProps}) {
 const styles = StyleSheet.create({
   line: {
     flexDirection: 'row',
+    backgroundColor: '#ddd'
   },
   textInput: {
     flex: 3,
