@@ -23,7 +23,7 @@ export default function ItemAdder({props}: {props: itemAdderProps}) {
         multiline={true}
         onChangeText={setText}
         onSubmitEditing={() => amountInputRef.current?.focus()}
-        placeholder="Product*"
+        placeholder="Product"
         returnKeyType="next"
         value={text}
         style={styles.textInput}
