@@ -8,11 +8,13 @@ export default function ItemAdder({props}: {props: itemAdderProps}) {
   const [amount, setAmount] = useState<string>('')
   const amountInputRef = useRef<TextInput>(null)
 
-
-
   function submit() {
     if (text && text.trim()) {
-      props.add(text, amount)
+      if (amount.trim()) {
+        props.add({productName: text, amount, check: false})
+      } else {
+        props.add({productName: text, check: false})
+      }
       setText('')
       setAmount('')
     }

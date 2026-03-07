@@ -6,3 +6,9 @@ export type firebaseConfig = {
   messagingSenderId: string
   appId: string
 }
+
+export type item = {
+  productName: string
+  check: boolean
+  amount?: string
+}

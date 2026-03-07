@@ -1,3 +1,5 @@
+import { item } from "./types"
+
 export type itemAdderProps = {
-  add: (productName: string, amount: string) => void
+  add: (newItem: item) => void
 }

@@ -5,4 +5,6 @@ import { myFirebaseConfig } from "../.env/myFirebaseConfig"
 const app = initializeApp(myFirebaseConfig)
 const firestore: Firestore = getFirestore(app)
 
-export { firestore }
+const SHOPPING_LIST = 'shopping_list'
+
+export { firestore, SHOPPING_LIST }
